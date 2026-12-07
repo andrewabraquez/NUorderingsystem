@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.app.AlertDialog;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class DashboardActivity extends AppCompatActivity {
@@ -22,7 +22,10 @@ public class DashboardActivity extends AppCompatActivity {
     private static final int PRICE_ICED_TEA = 35;
     private static final int PRICE_CHICKEN = 75;
 
-    private TextView tvBurgerQty, tvFriesQty, tvIcedTeaQty, tvChickenQty;
+    private TextView tvBurgerQty;
+    private TextView tvFriesQty;
+    private TextView tvIcedTeaQty;
+    private TextView tvChickenQty;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,23 +46,18 @@ public class DashboardActivity extends AppCompatActivity {
         Button btnIcedTeaPlus = findViewById(R.id.btnIcedTeaPlus);
         Button btnChickenMinus = findViewById(R.id.btnChickenMinus);
         Button btnChickenPlus = findViewById(R.id.btnChickenPlus);
-
         Button btnViewOrder = findViewById(R.id.btnViewOrder);
-        Button btnLogout = findViewById(R.id.btnLogout);
 
-        String username = getIntent().getStringExtra(EXTRA_USERNAME);
-        if (username == null || username.trim().isEmpty()) {
-            username = "User";
-        }
-
+        String receivedUsername = getIntent().getStringExtra(EXTRA_USERNAME);
+        final String username = receivedUsername == null || receivedUsername.trim().isEmpty()
+                ? "User"
+                : receivedUsername;
         tvWelcomeUser.setText(getString(R.string.welcome_greeting, username));
 
-        // Burger listeners
         btnBurgerPlus.setOnClickListener(v -> {
             burgerQty++;
             tvBurgerQty.setText(String.valueOf(burgerQty));
         });
-
         btnBurgerMinus.setOnClickListener(v -> {
             if (burgerQty > 0) {
                 burgerQty--;
@@ -67,7 +65,6 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
 
-        // Fries listeners
         btnFriesPlus.setOnClickListener(v -> {
             friesQty++;
             tvFriesQty.setText(String.valueOf(friesQty));
@@ -79,7 +76,6 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
 
-        // Iced Tea listeners
         btnIcedTeaPlus.setOnClickListener(v -> {
             icedTeaQty++;
             tvIcedTeaQty.setText(String.valueOf(icedTeaQty));
@@ -91,7 +87,6 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
 
-        // Chicken listeners
         btnChickenPlus.setOnClickListener(v -> {
             chickenQty++;
             tvChickenQty.setText(String.valueOf(chickenQty));
@@ -103,20 +98,11 @@ public class DashboardActivity extends AppCompatActivity {
             }
         });
 
-        // View Order Button
-        btnViewOrder.setOnClickListener(v -> showOrderSummaryDialog());
+        btnViewOrder.setOnClickListener(v -> openOrderSummary(username));
 
-        // Logout Button
-        btnLogout.setOnClickListener(v -> {
-            Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
-        });
     }
 
-    private void showOrderSummaryDialog() {
+    private void openOrderSummary(String username) {
         if (burgerQty == 0 && friesQty == 0 && icedTeaQty == 0 && chickenQty == 0) {
             Toast.makeText(this, "Your cart is empty. Please select items to order.", Toast.LENGTH_SHORT).show();
             return;
@@ -128,42 +114,28 @@ public class DashboardActivity extends AppCompatActivity {
         if (burgerQty > 0) {
             int subtotal = burgerQty * PRICE_BURGER;
             totalAmount += subtotal;
-            summary.append("• Burger x").append(burgerQty).append(" = ₱").append(subtotal).append("\n");
+            summary.append("Burger x").append(burgerQty).append(" = ₱").append(subtotal).append("\n");
         }
         if (friesQty > 0) {
             int subtotal = friesQty * PRICE_FRIES;
             totalAmount += subtotal;
-            summary.append("• Fries x").append(friesQty).append(" = ₱").append(subtotal).append("\n");
+            summary.append("Fries x").append(friesQty).append(" = ₱").append(subtotal).append("\n");
         }
         if (icedTeaQty > 0) {
             int subtotal = icedTeaQty * PRICE_ICED_TEA;
             totalAmount += subtotal;
-            summary.append("• Iced Tea x").append(icedTeaQty).append(" = ₱").append(subtotal).append("\n");
+            summary.append("Iced Tea x").append(icedTeaQty).append(" = ₱").append(subtotal).append("\n");
         }
         if (chickenQty > 0) {
             int subtotal = chickenQty * PRICE_CHICKEN;
             totalAmount += subtotal;
-            summary.append("• Chicken x").append(chickenQty).append(" = ₱").append(subtotal).append("\n");
+            summary.append("Chicken x").append(chickenQty).append(" = ₱").append(subtotal).append("\n");
         }
 
-        summary.append("\nTotal Amount: ₱").append(totalAmount);
-
-        final int finalTotal = totalAmount;
-        new AlertDialog.Builder(this)
-                .setTitle("Order Summary")
-                .setMessage(summary.toString())
-                .setPositiveButton("Confirm Order", (dialog, which) -> {
-                    Toast.makeText(this, "Order placed successfully! Total: ₱" + finalTotal, Toast.LENGTH_LONG).show();
-                    burgerQty = 0;
-                    friesQty = 0;
-                    icedTeaQty = 0;
-                    chickenQty = 0;
-                    tvBurgerQty.setText("0");
-                    tvFriesQty.setText("0");
-                    tvIcedTeaQty.setText("0");
-                    tvChickenQty.setText("0");
-                })
-                .setNegativeButton("Close", null)
-                .show();
+        Intent intent = new Intent(DashboardActivity.this, OrderSummary.class);
+        intent.putExtra(OrderSummary.EXTRA_ORDER_ITEMS, summary.toString().trim());
+        intent.putExtra(OrderSummary.EXTRA_TOTAL_AMOUNT, totalAmount);
+        intent.putExtra(OrderSummary.EXTRA_CUSTOMER, username);
+        startActivity(intent);
     }
 }

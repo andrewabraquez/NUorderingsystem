@@ -110,12 +110,12 @@
                         android:id="@+id/btnBurgerMinus"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:backgroundTint="@color/nu_blue"
+                        android:backgroundTint="@android:color/holo_red_dark"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
-                        android:text="-"
+                        android:text="−"
                         android:textColor="@color/white"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -134,13 +134,13 @@
                         android:id="@+id/btnBurgerPlus"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:backgroundTint="@color/nu_gold"
+                        android:backgroundTint="@android:color/holo_green_dark"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
                         android:text="+"
-                        android:textColor="@color/nu_blue"
+                        android:textColor="@color/white"
                         android:textSize="20sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -191,12 +191,12 @@
                         android:id="@+id/btnFriesMinus"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:backgroundTint="@color/nu_blue"
+                        android:backgroundTint="@android:color/holo_red_dark"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
-                        android:text="-"
+                        android:text="−"
                         android:textColor="@color/white"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -215,13 +215,13 @@
                         android:id="@+id/btnFriesPlus"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:backgroundTint="@color/nu_gold"
+                        android:backgroundTint="@android:color/holo_green_dark"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
                         android:text="+"
-                        android:textColor="@color/nu_blue"
+                        android:textColor="@color/white"
                         android:textSize="20sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -272,12 +272,12 @@
                         android:id="@+id/btnIcedTeaMinus"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:backgroundTint="@color/nu_blue"
+                        android:backgroundTint="@android:color/holo_red_dark"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
-                        android:text="-"
+                        android:text="−"
                         android:textColor="@color/white"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -296,13 +296,13 @@
                         android:id="@+id/btnIcedTeaPlus"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:backgroundTint="@color/nu_gold"
+                        android:backgroundTint="@android:color/holo_green_dark"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
                         android:text="+"
-                        android:textColor="@color/nu_blue"
+                        android:textColor="@color/white"
                         android:textSize="20sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -353,12 +353,12 @@
                         android:id="@+id/btnChickenMinus"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:backgroundTint="@color/nu_blue"
+                        android:backgroundTint="@android:color/holo_red_dark"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
-                        android:text="-"
+                        android:text="−"
                         android:textColor="@color/white"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -377,13 +377,13 @@
                         android:id="@+id/btnChickenPlus"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:backgroundTint="@color/nu_gold"
+                        android:backgroundTint="@android:color/holo_green_dark"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="0dp"
                         android:minHeight="0dp"
                         android:text="+"
-                        android:textColor="@color/nu_blue"
+                        android:textColor="@color/white"
                         android:textSize="20sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -401,29 +401,18 @@
         android:orientation="horizontal"
         android:padding="16dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnViewOrder"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:backgroundTint="@color/nu_blue"
             android:padding="12dp"
-            style="?android:attr/buttonStyle"
             android:text="View Order"
+            app:backgroundTint="@color/nu_blue"
+            app:cornerRadius="8dp"
             android:textColor="@color/white"
             android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/btnLogout"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/nu_gold"
-            android:padding="12dp"
-            style="?android:attr/buttonStyle"
-            android:text="@string/btn_logout"
-            android:textColor="@color/nu_blue"
-            android:textStyle="bold" />
     </LinearLayout>
 
 </LinearLayout>
